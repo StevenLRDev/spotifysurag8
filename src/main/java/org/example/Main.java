@@ -1,11 +1,9 @@
 package org.example;
-
+//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
+// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Scanner;
-
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
         //spotify
@@ -18,16 +16,21 @@ public class Main {
         //genero
         //año de lanzamiento
         //clasificación edad
-
         //NECESIDADES (Intentar no pasarme de 50 Líneas de código)
-        //
         Scanner pedirDato=new Scanner(System.in);
         ArrayList<HashMap<String,Object>>canciones=new ArrayList<>();
-        HashMap<String,Object>cancion=new HashMap<>();
+        String decision="entrar";
+        while(!decision.equals("SALIR")){
 
-        while(true){
-
-
+                HashMap<String,Object>cancion=new HashMap<>();
+            System.out.println("Digita SALIR si quieres terminar de lo contrario escribe cualquier vaina: ");
+            decision=pedirDato.nextLine();
+            System.out.println("Parcero digitaste " + decision);
+            if (decision.equals("SALIR")){
+                break;
+                
+            }
+            //Cargando la biblioteca
             System.out.print("Digita el nombre de la cancion: ");
             cancion.put("nombre", pedirDato.nextLine());
 
@@ -50,6 +53,12 @@ public class Main {
             cancion.put("duracion", pedirDato.nextDouble());
 
             pedirDato.nextLine();
+            //Cargando la lista
+            canciones.add(cancion);
+
+           //Mostrando la lista
+            System.out.println(canciones);
+
 /*
         //Prueba en progreso
             if (pedirDato.nextInt()==0){
@@ -58,13 +67,6 @@ public class Main {
             }
 */
 
-
-
-
         }
-
-
-
-
     }
 }
